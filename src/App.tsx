@@ -7,6 +7,7 @@ import { filterTasks, exportTasks, downloadFile } from './utils/filterUtils';
 import { requestNotificationPermission } from './utils/notificationUtils';
 import { loadSecuritySettings, saveSecuritySettings, hashPassword, shouldAutoLock, updateLastActivity } from './utils/securityUtils';
 import { initializeFestivalsInTasks } from './utils/indianFestivals';
+import { setupKeyboardShortcuts, KeyboardShortcut } from './utils/keyboardShortcuts';
 import Calendar from './components/Calendar';
 import TaskModal from './components/TaskModal';
 import FloatingOrbs from './components/FloatingOrbs';
@@ -17,6 +18,7 @@ import ViewSelector from './components/ViewSelector';
 import TaskList from './components/TaskList';
 import MonthGrid from './components/MonthGrid';
 import WeekView from './components/WeekView';
+import KeyboardShortcutsModal from './components/KeyboardShortcutsModal';
 import './index.css';
 
 function App() {
@@ -41,6 +43,56 @@ function App() {
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedMonth, setSelectedMonth] = useState<number | null>(null);
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
+  const [showKeyboardShortcuts, setShowKeyboardShortcuts] = useState(false);
+
+  // Define keyboard shortcuts
+  const keyboardShortcuts: KeyboardShortcut[] = [
+    {
+      key: 'n',
+      ctrl: true,
+      action: () => {
+        setSelectedDate(new Date());
+        setEditingTask(null);
+        setIsModalOpen(true);
+      },
+      description: 'Create new task for today',
+    },
+    {
+      key: 't',
+      ctrl: true,
+      action: () => handleTodayClick(),
+      description: 'Go to today',
+    },
+    {
+      key: 'k',
+      ctrl: true,
+      action: () => setShowPomodoro(true),
+      description: 'Open Pomodoro timer',
+    },
+    {
+      key: 'l',
+      ctrl: true,
+      action: () => handleToggleLock(),
+      description: 'Lock/Unlock calendar',
+    },
+    {
+      key: 'd',
+      ctrl: true,
+      action: () => toggleTheme(),
+      description: 'Toggle dark/light theme',
+    },
+    {
+      key: 'e',
+      ctrl: true,
+      action: () => handleExport(),
+      description: 'Export tasks',
+    },
+    {
+      key: '?',
+      action: () => setShowKeyboardShortcuts(true),
+      description: 'Show keyboard shortcuts',
+    },
+  ];
 
   useEffect(() => {
     const savedTasks = loadTasks();
@@ -61,6 +113,9 @@ function App() {
       setIsLocked(true);
     }
 
+    // Setup keyboard shortcuts
+    const cleanupShortcuts = setupKeyboardShortcuts(keyboardShortcuts);
+
     // Activity tracker
     const activityEvents = ['mousedown', 'keydown', 'scroll', 'touchstart'];
     const handleActivity = () => updateLastActivity();
@@ -74,6 +129,7 @@ function App() {
     window.addEventListener('beforeunload', handleBeforeUnload);
 
     return () => {
+      cleanupShortcuts();
       activityEvents.forEach(event => window.removeEventListener(event, handleActivity));
       window.removeEventListener('beforeunload', handleBeforeUnload);
     };
@@ -492,6 +548,15 @@ function App() {
             <PomodoroTimer
               theme={theme}
               onClose={() => setShowPomodoro(false)}
+            />
+          )}
+
+          {/* Keyboard Shortcuts Modal */}
+          {showKeyboardShortcuts && (
+            <KeyboardShortcutsModal
+              theme={theme}
+              shortcuts={keyboardShortcuts}
+              onClose={() => setShowKeyboardShortcuts(false)}
             />
           )}
         </div>

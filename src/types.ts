@@ -1,3 +1,9 @@
+export interface Subtask {
+  id: string;
+  title: string;
+  completed: boolean;
+}
+
 export interface Task {
   id: string;
   title: string;
@@ -14,6 +20,7 @@ export interface Task {
     frequency: 'daily' | 'weekly' | 'monthly' | 'yearly';
     endDate?: string;
   };
+  subtasks?: Subtask[]; // NEW: Subtasks support
   createdAt: string;
   completedAt?: string;
 }

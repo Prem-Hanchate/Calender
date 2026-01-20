@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Save, Trash2, Calendar as CalendarIcon, Tag, Clock, Bell } from 'lucide-react';
-import { Theme, Task } from '../types';
+import { X, Save, Trash2, Calendar as CalendarIcon, Tag, Clock, Bell, CheckSquare } from 'lucide-react';
+import { Theme, Task, Subtask } from '../types';
 import { formatDate } from '../utils/calendarUtils';
+import SubtasksEditor from './SubtasksEditor';
 
 interface TaskModalProps {
   theme: Theme;
@@ -35,6 +36,7 @@ const TaskModal: React.FC<TaskModalProps> = ({
   const [reminder, setReminder] = useState(task?.reminder || 0);
   const [newCategory, setNewCategory] = useState('');
   const [showNewCategory, setShowNewCategory] = useState(false);
+  const [subtasks, setSubtasks] = useState<Subtask[]>(task?.subtasks || []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,6 +52,7 @@ const TaskModal: React.FC<TaskModalProps> = ({
       category: category || undefined,
       dueTime: dueTime || undefined,
       reminder: reminder || undefined,
+      subtasks: subtasks.length > 0 ? subtasks : undefined,
       createdAt: task?.createdAt || new Date().toISOString(),
       completedAt: completed && !task?.completed ? new Date().toISOString() : task?.completedAt,
     };
@@ -352,6 +355,21 @@ const TaskModal: React.FC<TaskModalProps> = ({
                 <option value={60}>1 hour before</option>
                 <option value={1440}>1 day before</option>
               </select>
+            </div>
+
+            {/* Subtasks */}
+            <div>
+              <label className={`flex items-center gap-2 text-sm font-medium mb-3 ${
+                theme === 'dark' ? 'text-gray-300' : 'text-gray-700'
+              }`}>
+                <CheckSquare size={16} />
+                Subtasks
+              </label>
+              <SubtasksEditor
+                theme={theme}
+                subtasks={subtasks}
+                onChange={setSubtasks}
+              />
             </div>
 
             {/* Completed Checkbox */}

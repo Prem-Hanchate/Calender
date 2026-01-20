@@ -4,6 +4,14 @@ A beautiful, feature-rich calendar application with stunning UI, comprehensive t
 
 ![Calendar App](https://img.shields.io/badge/React-18.2-blue) ![TypeScript](https://img.shields.io/badge/TypeScript-5.2-blue) ![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.3-teal)
 
+## 🎉 What's New (January 2026)
+
+- ✅ **Subtasks/Checklist** - Break down tasks into smaller steps with progress tracking
+- ⌨️ **Keyboard Shortcuts** - Speed up your workflow with 7+ keyboard shortcuts
+- 📊 **Progress Visualization** - Visual progress bars for subtask completion
+- 🚀 **Performance Improvements** - Enhanced code structure and error handling
+- 📖 **Comprehensive Documentation** - PROJECT_ANALYSIS.md with future roadmap
+
 ## ✨ Features
 
 ### 🎨 Modern UI Design
@@ -29,6 +37,16 @@ A beautiful, feature-rich calendar application with stunning UI, comprehensive t
 - **Task Descriptions** - Add detailed notes to each task
 - **Completion Tracking** - Mark tasks as complete/incomplete with timestamps
 - **Score System** - Earn 15 points per completed task
+- **Subtasks/Checklist** - 🆕 Add checklist items to your tasks with progress tracking
+
+### ⌨️ Keyboard Shortcuts (NEW!)
+- **Ctrl+N** - Create new task for today
+- **Ctrl+T** - Go to today's date
+- **Ctrl+K** - Open Pomodoro timer
+- **Ctrl+L** - Lock/Unlock calendar
+- **Ctrl+D** - Toggle dark/light theme
+- **Ctrl+E** - Export tasks
+- **?** - Show all keyboard shortcuts
 
 ### 🔍 Search & Filter
 - **Real-time Search** - Search tasks by title or description
@@ -121,7 +139,7 @@ npm run preview
 ### Basic Task Management
 
 **Adding a Task:**
-1. Click on any date in the calendar
+1. Click on any date in the calendar (or press **Ctrl+N** for today)
 2. Fill in task details:
    - Title (required)
    - Description (optional)
@@ -130,11 +148,19 @@ npm run preview
    - Due Time (optional)
    - Reminder (optional)
    - Type: Regular, Important, or Holiday
+   - **Subtasks**: Add checklist items with progress tracking
 3. Click "Save Task"
+
+**Working with Subtasks (NEW!):**
+1. In the task modal, find the "Subtasks" section
+2. Type a subtask title and press Enter or click +
+3. Check/uncheck subtasks to track progress
+4. See completion percentage in real-time
+5. Delete subtasks with the trash icon
 
 **Editing a Task:**
 1. Click on an existing task
-2. Modify any details
+2. Modify any details including subtasks
 3. Click "Update Task"
 
 **Deleting a Task:**
@@ -181,13 +207,24 @@ npm run preview
 ### Import/Export Data
 
 **Export Tasks:**
-1. Click the Download icon
+1. Click the Download icon (or press **Ctrl+E**)
 2. Tasks saved as JSON file
 3. Filename includes current date
 
 **Import Tasks:**
 1. Click the Upload icon
 2. Select JSON file from your device
+3. Imported tasks merge with existing ones
+
+### Keyboard Shortcuts (NEW!)
+
+Press **?** anytime to view all shortcuts, or use these common ones:
+- **Ctrl+N**: Create new task for today
+- **Ctrl+T**: Jump to today's date
+- **Ctrl+K**: Open Pomodoro timer
+- **Ctrl+L**: Lock/Unlock calendar
+- **Ctrl+D**: Toggle dark/light theme
+- **Ctrl+E**: Export all tasks
 3. Imported tasks merge with existing ones
 
 ### Security Features
@@ -248,18 +285,24 @@ Calender/
 │   │   ├── SecurityLock.tsx      # Password lock screen
 │   │   ├── TaskList.tsx          # Task list display
 │   │   ├── TaskModal.tsx         # Task creation/edit modal
-│   │   └── ViewSelector.tsx      # View switching controls
+│   │   ├── ViewSelector.tsx      # View switching controls
+│   │   ├── SubtasksEditor.tsx    # 🆕 Subtask management component
+│   │   └── KeyboardShortcutsModal.tsx  # 🆕 Shortcuts help modal
 │   ├── utils/
 │   │   ├── calendarUtils.ts      # Calendar logic and date utilities
 │   │   ├── filterUtils.ts        # Search and filter logic
 │   │   ├── indianFestivals.ts    # Festival data
 │   │   ├── notificationUtils.ts  # Browser notifications
-│   │   └── securityUtils.ts      # Encryption and authentication
+│   │   ├── securityUtils.ts      # Encryption and authentication
+│   │   └── keyboardShortcuts.ts  # 🆕 Keyboard shortcuts utility
 │   ├── App.tsx                   # Main app component
 │   ├── main.tsx                  # App entry point
 │   ├── types.ts                  # TypeScript type definitions
 │   ├── index.css                 # Global styles and animations
 │   └── vite-env.d.ts            # Vite type declarations
+├── PROJECT_ANALYSIS.md           # 🆕 Comprehensive project analysis
+├── FEATURES.md                   # Feature documentation
+├── IMPLEMENTATION_SUMMARY.md     # Implementation details
 ├── index.html                    # HTML entry point
 ├── package.json                  # Dependencies and scripts
 ├── tsconfig.json                 # TypeScript configuration
@@ -366,6 +409,16 @@ transition: all 0.3s ease; /* Change 0.3s to preferred duration */
 - ⚡ LocalStorage for instant data access
 - ⚡ Minimal bundle size for quick downloads
 - ⚡ Lazy loading for better performance
+
+## 📋 Project Analysis & Roadmap
+
+For a comprehensive analysis of the project's strengths, areas for improvement, and future development roadmap, see [PROJECT_ANALYSIS.md](PROJECT_ANALYSIS.md).
+
+**Key Highlights:**
+- ⭐ **Overall Rating**: 4/5 stars
+- ✅ **Excellent**: UI/UX, Core functionality, Code structure
+- 🚀 **Coming Soon**: Recurring tasks, Collaborative features, Time tracking, Advanced analytics
+- 📊 **Future Plans**: Backend integration, Mobile PWA, AI features
 
 ## 🤝 Contributing
 
